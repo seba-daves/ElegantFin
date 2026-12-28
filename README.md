@@ -22,22 +22,22 @@ The `./` paths below are resolved relative to your Jellyfin web client. To use t
 
 ```css
 /* Media Bar support */
-@import url("./assets/add-ons/media-bar-plugin-support-v26.09.05.jf12-SebaEdit.css");
+@import url("./assets/add-ons/media-bar-plugin-support-v26.09.05.hf2.jf12-SebaEdit.css");
 /* Main theme */
-@import url("./ElegantFin-theme-v26.09.05.jf12-SebaEdit.css");
+@import url("./ElegantFin-theme-v26.09.05.hf2.jf12-SebaEdit.css");
 /* Custom media covers */
-@import url("./assets/add-ons/custom-media-covers-v26.09.05-SebaEdit.css");
+@import url("./assets/add-ons/custom-media-covers-v26.09.05.hf2-SebaEdit.css");
 ```
 
 ### Jellyfin < 12
 
 ```css
 /* Media Bar support */
-@import url("./assets/add-ons/media-bar-plugin-support-v26.09.05.css");
+@import url("./assets/add-ons/media-bar-plugin-support-v26.09.05.hf2.css");
 /* Main theme */
-@import url("./ElegantFin-theme-v26.09.05-SebaEdit.css");
+@import url("./ElegantFin-theme-v26.09.05.hf2-SebaEdit.css");
 /* Custom media covers */
-@import url("./assets/add-ons/custom-media-covers-v26.09.05-SebaEdit.css");
+@import url("./assets/add-ons/custom-media-covers-v26.09.05.hf2-SebaEdit.css");
 ```
 
 The Media Bar and custom covers lines are optional. Remove them if you don't use those features.
@@ -46,24 +46,24 @@ The Media Bar and custom covers lines are optional. Remove them if you don't use
 
 | File | Use |
 | --- | --- |
-| `ElegantFin-theme-v26.09.05-SebaEdit.css` | Main theme, Jellyfin < 12 |
-| `ElegantFin-theme-v26.09.05.jf12-SebaEdit.css` | Main theme, Jellyfin 12 |
-| `assets/add-ons/media-bar-plugin-support-v26.09.05.css` | Media Bar support, Jellyfin < 12 |
-| `assets/add-ons/media-bar-plugin-support-v26.09.05.jf12-SebaEdit.css` | Media Bar support, Jellyfin 12 |
-| `assets/add-ons/custom-media-covers-v26.09.05-SebaEdit.css` | Custom library covers (images in `assets/img/library-covers/`) |
+| `ElegantFin-theme-v26.09.05.hf2-SebaEdit.css` | Main theme, Jellyfin < 12 |
+| `ElegantFin-theme-v26.09.05.hf2.jf12-SebaEdit.css` | Main theme, Jellyfin 12 |
+| `assets/add-ons/media-bar-plugin-support-v26.09.05.hf2.css` | Media Bar support, Jellyfin < 12 |
+| `assets/add-ons/media-bar-plugin-support-v26.09.05.hf2.jf12-SebaEdit.css` | Media Bar support, Jellyfin 12 |
+| `assets/add-ons/custom-media-covers-v26.09.05.hf2-SebaEdit.css` | Custom library covers (images in `assets/img/library-covers/`) |
 | `fonts/` | Self-hosted fonts used by the theme |
 
 ## Keeping up with upstream
 
-Upstream changes are merged into this fork periodically. Upstream's `Theme/ElegantFin-theme-nightly.css` corresponds to `ElegantFin-theme-v26.09.05-SebaEdit.css` here. Relevant fixes are also applied to the `jf12` files.
+Upstream changes are merged into this fork periodically. Upstream's `Theme/ElegantFin-theme-nightly.css` corresponds to `ElegantFin-theme-v26.09.05.hf2-SebaEdit.css` here. Relevant fixes are also applied to the `jf12` files.
 
 ## Testing
 
-### Self-hosted / air-gapped check
+### Self-hosting check
 
 All assets (fonts, images, add-ons) are bundled in this repo and referenced
-with relative paths, so the theme works on fully self-hosted or air-gapped
-Jellyfin installs with no outbound network access. A guard enforces this:
+with relative paths, so the theme works on fully self-hosted Jellyfin installs
+with no outbound network access. A guard enforces this:
 
 ```sh
 python3 tests/check-no-remote-resources.py
@@ -73,7 +73,7 @@ It fails if any CSS/HTML/SVG references a remote `http(s)://` or
 protocol-relative resource (via `@import`, `url(...)`, or `src`/`href`).
 Inline-SVG `xmlns` namespaces and `data:` URIs are ignored (they are never
 fetched); remote URLs left inside comments are reported as warnings only. The
-same check runs in CI on every push (`.github/workflows/airgap-check.yml`).
+same check runs in CI on every push (`.github/workflows/selfhost-check.yml`).
 
 ## License
 

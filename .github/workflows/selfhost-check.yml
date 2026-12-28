@@ -1,7 +1,7 @@
-name: Airgap / self-host check
+name: Self-hosting check
 
 # Fails the build if any theme file references a remote http(s) resource,
-# so the fork stays usable on fully self-hosted or air-gapped installs.
+# so the fork stays usable on fully self-hosted installs.
 
 on:
   push:
@@ -11,7 +11,7 @@ on:
       - "**/*.svg"
       - "**/*.js"
       - "tests/**"
-      - ".github/workflows/airgap-check.yml"
+      - ".github/workflows/selfhost-check.yml"
   pull_request:
   workflow_dispatch:
 

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-Airgap / self-host guard for ElegantFin (SebaEdit).
+Self-hosting guard for ElegantFin (SebaEdit).
 
 Fails (exit 1) if any theme file references a resource that would be fetched
-over the network at runtime, so the fork stays usable on fully self-hosted or
-air-gapped Jellyfin installs.
+over the network at runtime, so the fork stays usable on fully self-hosted
+Jellyfin installs with no outbound network access.
 
 What counts as a *remote fetch* (these FAIL):
   - @import of an http(s):// or protocol-relative (//host) stylesheet
@@ -128,7 +128,7 @@ def main():
 
     if active_findings:
         print("FAIL: active remote resource reference(s) found "
-              "(breaks self-hosted / air-gapped installs):")
+              "(breaks self-hosted installs):")
         for rel, ln, snip in active_findings:
             print(f"  - {rel}:{ln}: {snip}")
         print(f"\n{len(active_findings)} active remote reference(s). "
@@ -136,7 +136,7 @@ def main():
         return 1
 
     print("PASS: no active remote (http/https/protocol-relative) resources. "
-          "All assets are local — safe for self-hosted / air-gapped installs.")
+          "All assets are local — safe for self-hosted installs.")
     return 0
 
 

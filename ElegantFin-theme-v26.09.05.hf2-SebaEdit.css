@@ -1,8 +1,8 @@
-/*! ElegantFin Theme v26.09.05 for Jellyfin by lscambo13 */
+/*! ElegantFin Theme v26.09.05.hf2 for Jellyfin by lscambo13 */
 
 /* Add-ons: Uncomment to enable */
 /* @import url(./assets/add-ons/media-bar-plugin-support-nightly.css); */
-/* @import url("./assets/add-ons/custom-media-covers-v26.09.05-SebaEdit.css"); */
+/* @import url("./assets/add-ons/custom-media-covers-v26.09.05.hf2-SebaEdit.css"); */
 
 /* Inter Font Family */
 /* SEBA: Font Selfhost */
@@ -37,7 +37,7 @@
 }
 
 :root {
-    --elegantFinFooterText: "ElegantFin v26.09.05.SebaEdit";
+    --elegantFinFooterText: "ElegantFin v26.09.05.hf2.SebaEdit";
 
     font-family: "Inter", sans-serif;
     font-optical-sizing: auto;
