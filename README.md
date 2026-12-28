@@ -57,6 +57,24 @@ The Media Bar and custom covers lines are optional. Remove them if you don't use
 
 Upstream changes are merged into this fork periodically. Upstream's `Theme/ElegantFin-theme-nightly.css` corresponds to `ElegantFin-theme-v26.09.05-SebaEdit.css` here. Relevant fixes are also applied to the `jf12` files.
 
+## Testing
+
+### Self-hosted / air-gapped check
+
+All assets (fonts, images, add-ons) are bundled in this repo and referenced
+with relative paths, so the theme works on fully self-hosted or air-gapped
+Jellyfin installs with no outbound network access. A guard enforces this:
+
+```sh
+python3 tests/check-no-remote-resources.py
+```
+
+It fails if any CSS/HTML/SVG references a remote `http(s)://` or
+protocol-relative resource (via `@import`, `url(...)`, or `src`/`href`).
+Inline-SVG `xmlns` namespaces and `data:` URIs are ignored (they are never
+fetched); remote URLs left inside comments are reported as warnings only. The
+same check runs in CI on every push (`.github/workflows/airgap-check.yml`).
+
 ## License
 
 See [LICENSE](LICENSE). The original theme is © [lscambo13](https://github.com/lscambo13/ElegantFin).

@@ -1,0 +1,27 @@
+name: Airgap / self-host check
+
+# Fails the build if any theme file references a remote http(s) resource,
+# so the fork stays usable on fully self-hosted or air-gapped installs.
+
+on:
+  push:
+    paths:
+      - "**/*.css"
+      - "**/*.html"
+      - "**/*.svg"
+      - "**/*.js"
+      - "tests/**"
+      - ".github/workflows/airgap-check.yml"
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  no-remote-resources:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Check for remote resources
+        run: python3 tests/check-no-remote-resources.py

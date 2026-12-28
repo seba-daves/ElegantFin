@@ -2,7 +2,7 @@
 
 /* Add-ons: Uncomment to enable */
 /* @import url(./assets/add-ons/media-bar-plugin-support-nightly.css); */
-/* @import url("https://cdn.jsdelivr.net/gh/lscambo13/ElegantFin@main/Theme/assets/add-ons/custom-media-covers-latest-min.css"); */
+/* @import url("./assets/add-ons/custom-media-covers-v26.09.05-SebaEdit.css"); */
 
 /* Inter Font Family */
 /* SEBA: Font Selfhost */
@@ -4405,3 +4405,64 @@ for extended styling, use the add-on */
 }
 
 /* basic styling for the Media Bar Plugin - end */
+
+
+/* =========================================================================
+   SEBAFIX — Jellyfin 12 "new UI" graphic-glitch fixes
+   -------------------------------------------------------------------------
+   The new JF12 web UI always sets `layout-desktop` on <html> and no longer
+   emits `layout-mobile` / `layout-tv`, so the theme's responsive layer
+   (every `.layout-mobile` / `.layout-tv` rule) never matches there. These
+   rules re-apply the needed adaptations with real viewport queries and fix
+   glitches specific to the new UI's DOM. JF < 12 is unaffected (this block
+   lives only in the .jf12 build).
+   ========================================================================= */
+
+/* --- Detail header: title/subtitle overflow (new UI wraps the name in a
+       CSS grid `.infoWrapper`; grid/flex children default to min-width:auto,
+       so the `nowrap` subtitle's intrinsic width pushed the whole header
+       past the viewport and clipped the text on narrow screens). --- */
+#itemDetailPage .infoWrapper,
+#itemDetailPage .nameContainer {
+    min-width: 0 !important;
+}
+
+#itemDetailPage .nameContainer > h1,
+#itemDetailPage .nameContainer > h3 {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+/* The new UI gives the subtitle a negative margin-left paired with an equal
+   padding-left (for a focus-highlight bleed). Once width is constrained that
+   offset shoved the box off the left edge; neutralise it (text stays aligned
+   under the title, only the invisible bleed is dropped). */
+#itemDetailPage .nameContainer .subtitle {
+    margin-left: 0 !important;
+    padding-left: 0 !important;
+}
+
+/* --- "Wrong backdrop at certain resolutions": the new UI keeps the
+       previously-viewed detail page in the DOM (class `.hide`) during/after
+       the page transition, and the theme's `.itemBackdrop{display:block
+       !important}` force-shows its backdrop, so the old item's art can bleed
+       through. Keep backdrops inside a hidden page hidden. --- */
+.page.hide .itemBackdrop {
+    display: none !important;
+}
+
+/* --- Detail metadata grid: the theme lays `.detailSection` out as a 4-column
+       grid and used `.layout-mobile … {grid-column:1/-1}` to collapse it on
+       phones. That class is gone on JF12, so the people/media-info cards were
+       crammed into ~70px columns (clipped names). Collapse to one column on
+       narrow viewports instead. --- */
+@media (max-width: 50em) {
+    #itemDetailPage .detailSection {
+        grid-template-columns: 1fr !important;
+    }
+    #itemDetailPage .detailSection > * {
+        grid-column: 1 / -1 !important;
+    }
+}
+/* SEBAFIX — end Jellyfin 12 "new UI" fixes */

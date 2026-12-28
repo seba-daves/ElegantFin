@@ -98,9 +98,20 @@
     transform: none;
 }
 
-/*SEBAFIX: DISTANCE FROM MEDIABAR ON JF 12*/
-.section0{
-    padding-top: 12vh !important;
+/*SEBAFIX: DISTANCE FROM MEDIABAR ON JF 12
+  The Media Bar plugin reserves slideshow space with a fixed-px margin-top on
+  .homeSectionsContainer, but this theme repositions #slides-container to a
+  vh-based geometry (top + height below), so the two drift apart as the
+  viewport height changes -> the first home row overlapped the media bar on
+  most resolutions. Reserve exactly the media bar's own height instead, in the
+  same vh units, so content always clears it at every resolution.
+  (media bar bottom = #slides-container top + height; see rules below) */
+.homeSectionsContainer {
+    /* default: top 11vh + height 62% -> bottom 73vh */
+    margin-top: 72vh !important;
+}
+.section0 {
+    padding-top: 0 !important;
 }
 
 /* SEBAFIX: clamp the synopsis so long text can't overflow above its box and collide with the header */
@@ -117,18 +128,31 @@
     bottom: calc(114vh - var(--slideshow-height)) !important;
 }
 
-@media (max-width: 593px){
-    .section0{
-    padding-top: 20vh !important;
-    }
-}
-
 @media (max-width: 767px){
     .slide-content{
         bottom: 6vh !important;
     }
     #slides-container{
         top: 22vh !important;
+    }
+    /*SEBAFIX: media bar bottom here = top 22vh + height 62% -> 84vh */
+    .homeSectionsContainer {
+        margin-top: 84vh !important;
+    }
+}
+
+/*SEBAFIX: short landscape uses height 57% (rule at the end of this file),
+  media bar bottom = top 11vh + 57% -> 68vh */
+@media (max-height: 767px) and (orientation: landscape){
+    .homeSectionsContainer {
+        margin-top: 66vh !important;
+    }
+}
+
+/*SEBAFIX: narrow AND short landscape -> top 22vh + height 57% -> 79vh */
+@media (max-width: 767px) and (max-height: 767px) and (orientation: landscape){
+    .homeSectionsContainer {
+        margin-top: 79vh !important;
     }
 }
 
